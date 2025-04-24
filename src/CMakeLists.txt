@@ -256,6 +256,7 @@ osh_add_util(osh_reorder)
 osh_add_util(osh_fix)
 osh_add_util(osh_eval_implied)
 osh_add_util(osh_calc)
+osh_add_util(stv)
 if(Omega_h_USE_libMeshb)
   osh_add_util(meshb2osh)
   osh_add_util(osh2meshb)
@@ -275,6 +276,8 @@ endif()
 osh_add_util(osh_adapt)
 osh_add_util(osh_filesystem)
 osh_add_util(ascii_vtk2osh)
+
+file(COPY stv.osh DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 if(BUILD_TESTING)
   if(Omega_h_USE_MPI)
@@ -529,6 +532,10 @@ endif()
 
 if(Omega_h_USE_STK)
   set(Omega_h_HEADERS ${Omega_h_HEADERS} Omega_h_stk.hpp)
+endif()
+
+if(Omega_h_USE_EGADS)
+  set(Omega_h_HEADERS ${Omega_h_HEADERS} Omega_h_egads.hpp)
 endif()
 
 install(FILES ${Omega_h_HEADERS} DESTINATION include)
